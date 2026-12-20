@@ -16,7 +16,7 @@ interface RevealProps {
 export function Reveal({
   children,
   delay = 0,
-  y = 26,
+  y = 18,
   className,
   once = true,
   as = "div",
@@ -36,7 +36,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-8% 0px -8% 0px" }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </MotionTag>

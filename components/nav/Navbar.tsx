@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Menu, X, Command } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { GithubIcon } from "@/components/ui/BrandIcons";
+import { SignalMark } from "@/components/ui/SignalMark";
 
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
@@ -22,6 +23,8 @@ export function Navbar() {
   const [active, setActive] = useState<string>("home");
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -70,24 +73,30 @@ export function Navbar() {
         <nav
           aria-label="Primary"
           className={cn(
-            "flex w-full max-w-6xl items-center justify-between rounded-2xl border px-3 py-2 transition-all duration-500 sm:px-4",
+            "relative flex w-full max-w-6xl items-center justify-between rounded-2xl border px-3 py-2 transition-all duration-500 sm:px-4",
             scrolled
               ? "border-white/10 bg-ink/80 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl"
               : "border-transparent bg-transparent",
           )}
         >
+          {/* scroll progress */}
+          <motion.span
+            aria-hidden
+            style={{ scaleX: progress }}
+            className="absolute inset-x-4 -bottom-px h-px origin-left bg-gradient-to-r from-gold-deep via-gold to-gold-bright"
+          />
           {/* mark */}
           <button
             onClick={() => go("home")}
             className="group flex items-center gap-2.5 rounded-lg px-1 py-1"
             aria-label="Go to top"
           >
-            <span className="relative grid h-7 w-7 place-items-center rounded-md border border-mint/30 bg-mint/10 font-mono text-[11px] font-bold text-mint transition group-hover:bg-mint/20">
-              V
-              <span className="absolute -inset-1 rounded-md bg-mint/10 opacity-0 blur-md transition group-hover:opacity-100" />
+            <span className="relative grid h-8 w-9 place-items-center rounded-md border border-gold/35 bg-gradient-to-b from-gold/[0.14] to-gold/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition group-hover:border-gold/60">
+              <SignalMark className="w-6 text-gold-bright transition group-hover:text-gold" />
+              <span className="absolute -inset-1 rounded-md bg-gold/10 opacity-0 blur-md transition group-hover:opacity-100" />
             </span>
             <span className="hidden font-mono text-[11px] tracking-[0.24em] text-dim uppercase sm:block">
-              Varshith<span className="text-mute">.dev</span>
+              Varshith<span className="text-gold">.dev</span>
             </span>
           </button>
 
@@ -105,11 +114,11 @@ export function Navbar() {
                       : "text-mute hover:text-dim",
                   )}
                 >
-                  {item.label}
+                  <span className="relative z-10">{item.label}</span>
                   {active === item.id && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-2 -bottom-0.5 h-px bg-mint"
+                      className="absolute inset-0 rounded-lg border border-gold/25 bg-gold/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.07)]"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -124,7 +133,7 @@ export function Navbar() {
               onClick={() =>
                 window.dispatchEvent(new CustomEvent("open-palette"))
               }
-              className="hidden items-center gap-1.5 rounded-lg border border-edge bg-panel px-2.5 py-1.5 font-mono text-[10px] tracking-widest text-mute uppercase transition hover:border-mint/40 hover:text-dim sm:flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-edge bg-panel px-2.5 py-1.5 font-mono text-[10px] tracking-widest text-mute uppercase transition hover:border-gold/40 hover:text-dim sm:flex"
               aria-label="Open command palette"
             >
               <Command className="h-3 w-3" aria-hidden />
@@ -136,7 +145,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="hidden rounded-lg border border-edge bg-panel p-2 text-dim transition hover:border-mint/40 hover:text-mint sm:block"
+              className="hidden rounded-lg border border-edge bg-panel p-2 text-dim transition hover:border-gold/40 hover:text-gold sm:block"
             >
               <GithubIcon className="h-4 w-4" />
             </a>
@@ -144,7 +153,7 @@ export function Navbar() {
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="rounded-lg border border-edge bg-panel p-2 text-fg transition hover:border-mint/40 lg:hidden"
+              className="rounded-lg border border-edge bg-panel p-2 text-fg transition hover:border-gold/40 lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden />
             </button>
@@ -204,7 +213,7 @@ export function Navbar() {
                       <span
                         className={cn(
                           "text-2xl font-medium tracking-tight",
-                          active === item.id ? "text-mint" : "text-fg",
+                          active === item.id ? "text-gold" : "text-fg",
                         )}
                       >
                         {item.label}

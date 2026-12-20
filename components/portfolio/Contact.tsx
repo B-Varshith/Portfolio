@@ -50,7 +50,7 @@ export function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-edge bg-black/40 px-4 py-3 text-sm text-fg placeholder:text-mute transition focus:border-mint/50 focus:outline-none";
+    "w-full rounded-xl border border-edge bg-black/40 px-4 py-3 text-sm text-fg placeholder:text-mute transition focus:border-gold/50 focus:outline-none";
 
   return (
     <section id="contact" aria-label="Contact" className="relative py-24 md:py-32">
@@ -83,9 +83,9 @@ export function Contact() {
                       href={c.href}
                       target={c.href.startsWith("http") ? "_blank" : undefined}
                       rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="group flex items-center gap-4 rounded-xl border border-edge bg-ink px-4 py-3.5 transition hover:border-mint/40 hover:bg-mint/[0.05]"
+                      className="group flex items-center gap-4 rounded-xl border border-edge bg-ink px-4 py-3.5 transition hover:border-gold/40 hover:bg-gold/[0.05]"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-edge-2 bg-panel text-dim transition group-hover:text-mint">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-edge-2 bg-panel text-dim transition group-hover:text-gold">
                         <Icon className="h-4 w-4" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -105,7 +105,8 @@ export function Contact() {
                 currently
               </p>
               <p className="mt-3 text-sm leading-relaxed text-dim">
-                AI Developer Intern at Dentsu, Bengaluru, and finishing a B.Tech in
+                Incoming SDE Intern at Media.net — following production AI work as an
+                AI Developer Intern at Dentsu, Bengaluru — and finishing a B.Tech in
                 Data Science &amp; AI at IIIT Dharwad (2027). Open to interesting
                 engineering conversations — especially anything involving agents,
                 retrieval, or developer tooling.
@@ -177,7 +178,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="inline-flex items-center gap-2 rounded-full bg-mint px-6 py-3 text-sm font-medium text-void transition hover:-translate-y-0.5 hover:shadow-[0_16px_44px_-18px_rgba(78,240,193,0.9)] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-gold-bright via-gold to-gold-deep px-6 py-3 text-sm font-medium text-void shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_14px_36px_-16px_rgba(217,164,65,0.7)] transition hover:-translate-y-0.5 disabled:opacity-60"
                 >
                   {status === "sending" ? (
                     <>
@@ -198,7 +199,7 @@ export function Contact() {
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0 }}
-                      className="flex items-center gap-2 font-mono text-xs text-mint"
+                      className="flex items-center gap-2 font-mono text-xs text-gold"
                     >
                       <Check className="h-4 w-4" aria-hidden />
                       Message queued — your mail client should be opening.

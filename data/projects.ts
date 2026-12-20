@@ -28,7 +28,7 @@ export interface Project {
   tech: string[];
   highlights: string[];
   /** Accent used for card glow / 3D panel tint. */
-  accent: "mint" | "violet" | "amber" | "sky" | "rose";
+  accent: "gold" | "steel" | "amber" | "silver" | "rose";
 }
 
 export const categoryLabels: Record<ProjectCategory, string> = {
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     category: "ai",
     featured: true,
     year: "2026",
-    accent: "mint",
+    accent: "gold",
     summary:
       "A local-first, full-stack finance workspace with a chat-first AI assistant and multi-agent reasoning.",
     detail:
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     category: "ai",
     featured: true,
     year: "2026",
-    accent: "sky",
+    accent: "silver",
     summary:
       "Policy-driven LangGraph chatbot that turns live weather data into traceable, safety-focused advice.",
     detail:
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     category: "fullstack",
     featured: true,
     year: "2026",
-    accent: "violet",
+    accent: "steel",
     summary:
       "Medical inventory platform — expiry alerts, billing and subscriptions, split across a Next.js client and a Node API.",
     detail:
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     category: "tooling",
     featured: false,
     year: "2025",
-    accent: "mint",
+    accent: "gold",
     summary:
       "Paste a query, get PostgreSQL's EXPLAIN ANALYZE plan back as an interactive tree with readable insights.",
     detail:
@@ -215,7 +215,7 @@ export const projects: Project[] = [
     category: "data",
     featured: false,
     year: "2026",
-    accent: "violet",
+    accent: "steel",
     summary:
       "One NLP pipeline, three approaches: rules, CRF and a BiLSTM with dual embeddings.",
     detail:
@@ -235,7 +235,7 @@ export const projects: Project[] = [
     category: "data",
     featured: false,
     year: "2026",
-    accent: "sky",
+    accent: "silver",
     summary: "Streaming pipeline for real-time patient vitals monitoring.",
     detail:
       "A Python project that ingests and monitors patient vitals in real time — the data-engineering side of the portfolio, sitting alongside the AI and full-stack work.",
@@ -250,7 +250,7 @@ export const projects: Project[] = [
     category: "competitive",
     featured: false,
     year: "2025",
-    accent: "mint",
+    accent: "gold",
     summary:
       "Templates and problem solutions in C++, written with fast I/O and STL best practices.",
     detail:

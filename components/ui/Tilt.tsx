@@ -22,9 +22,9 @@ interface TiltProps {
 export function Tilt({
   children,
   className,
-  max = 8,
+  max = 6,
   glow = true,
-  accent = "rgba(78,240,193,0.16)",
+  accent = "rgba(217,164,65,0.16)",
 }: TiltProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();

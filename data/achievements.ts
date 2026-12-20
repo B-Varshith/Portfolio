@@ -7,10 +7,35 @@ export interface Achievement {
   metric?: string;
   source: string;
   href?: string;
-  accent: "mint" | "violet" | "amber" | "sky" | "rose";
+  accent: "gold" | "steel" | "amber" | "silver" | "rose";
 }
 
 export const achievements: Achievement[] = [
+  {
+    id: "media-net",
+    title: "Incoming SDE Intern @ Media.net",
+    detail:
+      "Selected as a Software Development Engineer Intern at Media.net — the upcoming step in the career path.",
+    metric: "SDE",
+    source: "Career",
+    accent: "amber",
+  },
+  {
+    id: "codechef-5star",
+    title: "CodeChef 5-Star",
+    detail: "Five-star rated competitive programmer on CodeChef.",
+    metric: "5★",
+    source: "CodeChef",
+    accent: "gold",
+  },
+  {
+    id: "leetcode-knight",
+    title: "LeetCode Knight",
+    detail: "Knight-ranked solver on LeetCode.",
+    metric: "Knight",
+    source: "LeetCode",
+    accent: "silver",
+  },
   {
     id: "cf-expert",
     title: "Codeforces Expert",
@@ -18,7 +43,7 @@ export const achievements: Achievement[] = [
     metric: "1641",
     source: "Codeforces API",
     href: "https://codeforces.com/profile/bvarshith_77",
-    accent: "mint",
+    accent: "gold",
   },
   {
     id: "cf-solved",
@@ -27,7 +52,7 @@ export const achievements: Achievement[] = [
     metric: "470",
     source: "Codeforces API",
     href: "https://codeforces.com/profile/bvarshith_77",
-    accent: "sky",
+    accent: "silver",
   },
   {
     id: "cf-top500",
@@ -36,7 +61,7 @@ export const achievements: Achievement[] = [
     metric: "#495",
     source: "Codeforces API",
     href: "https://codeforces.com/profile/bvarshith_77",
-    accent: "violet",
+    accent: "steel",
   },
   {
     id: "dentsu",
@@ -63,6 +88,6 @@ export const achievements: Achievement[] = [
     detail: "Certified by Postman on API design fundamentals.",
     source: "LinkedIn certification",
     href: "https://api.badgr.io/public/assertions/Nyjq3pT8TVyND4Vsb_UftQ",
-    accent: "mint",
+    accent: "gold",
   },
 ];

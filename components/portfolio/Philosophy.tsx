@@ -27,13 +27,13 @@ export function Philosophy() {
           {principles.map((p) => (
             <motion.li
               key={p.index}
-              initial={reduce ? false : { opacity: 0, y: 34, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-15%" }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="group flex flex-col gap-3 border-t border-edge pt-6 md:flex-row md:items-start md:gap-10"
             >
-              <span className="font-mono text-xs tracking-[0.3em] text-mute transition-colors group-hover:text-mint md:w-16 md:shrink-0 md:pt-4">
+              <span className="font-mono text-xs tracking-[0.3em] text-mute transition-colors group-hover:text-gold md:w-16 md:shrink-0 md:pt-4">
                 {p.index}
               </span>
 

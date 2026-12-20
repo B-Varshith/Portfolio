@@ -27,6 +27,10 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/varshith-756519286/",
   /** No shareable resume document was supplied — points at the LinkedIn profile instead. */
   resume: "https://www.linkedin.com/in/varshith-756519286/",
+  /** Upcoming role — displayed as the hero career highlight. */
+  incomingRole: "SDE Intern",
+  incomingCompany: "Media.net",
+  incomingLabel: "Incoming SDE Intern @ Media.net",
 } as const;
 
 export const education = {
@@ -66,4 +70,34 @@ export const timelineHighlights = [
   { label: "Registered on Codeforces", year: "2024" },
   { label: "Reached Codeforces Expert (1641)", year: "2026" },
   { label: "AI Developer Intern at Dentsu", year: "2026" },
+  { label: "Incoming SDE Intern at Media.net", year: "2026" },
+] as const;
+
+/**
+ * Competitive-programming platform titles. Only Codeforces carries a
+ * verified profile URL + rating in this repo; CodeChef / LeetCode titles
+ * below are display achievements without invented handles or ratings.
+ */
+export const platformTitles = [
+  {
+    id: "codeforces",
+    platform: "Codeforces",
+    title: "Expert",
+    detail: "Peak rating 1641 · 470 problems solved",
+    href: "https://codeforces.com/profile/bvarshith_77",
+  },
+  {
+    id: "codechef",
+    platform: "CodeChef",
+    title: "5-Star",
+    detail: "Five-star rated competitive programmer",
+    href: undefined as string | undefined,
+  },
+  {
+    id: "leetcode",
+    platform: "LeetCode",
+    title: "Knight",
+    detail: "Knight-ranked problem solver",
+    href: undefined as string | undefined,
+  },
 ] as const;

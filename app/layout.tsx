@@ -20,14 +20,17 @@ export const metadata: Metadata = {
     template: "%s — Varshith",
   },
   description:
-    "Portfolio of Varshith, a software engineer and AI developer building agentic AI platforms, full-stack products and competitive programming systems.",
+    "Portfolio of Varshith, an incoming SDE Intern at Media.net and AI developer building agentic AI platforms, full-stack products and competitive programming systems.",
   keywords: [
     "Varshith",
     "software engineer",
+    "incoming SDE intern Media.net",
     "AI developer",
     "agentic AI",
     "RAG",
     "Codeforces Expert",
+    "CodeChef 5-Star",
+    "LeetCode Knight",
     "IIIT Dharwad",
     "Next.js",
     "TypeScript",
@@ -51,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#040406",
+  themeColor: "#050608",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

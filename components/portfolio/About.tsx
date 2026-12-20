@@ -12,9 +12,9 @@ const INTERESTS = [
   {
     id: "role",
     icon: Briefcase,
-    title: "AI Developer Intern @ Dentsu",
-    body: "Production applications for an internal Agentic AI platform: orchestration agents, streaming UIs and a RAG pipeline feeding LLM workflows. TypeScript, Python, Next.js, React, NestJS.",
-    tag: "current",
+    title: "Incoming SDE Intern @ Media.net",
+    body: "The next role, following production work as an AI Developer Intern at Dentsu — an internal Agentic AI platform with orchestration agents, streaming UIs and a RAG pipeline feeding LLM workflows. TypeScript, Python, Next.js, React, NestJS.",
+    tag: "incoming",
   },
   {
     id: "edu",
@@ -34,7 +34,7 @@ const INTERESTS = [
     id: "cp",
     icon: Trophy,
     title: "Competitive programming",
-    body: "Codeforces Expert at 1641, 470 accepted problems across 1,065 submissions. Greedy, DP, graphs and number theory — the part of the profile that keeps the rest honest.",
+    body: "Codeforces Expert at 1641 (470 accepted problems across 1,065 submissions), CodeChef 5-Star, and LeetCode Knight. Greedy, DP, graphs and number theory — the part of the profile that keeps the rest honest.",
     tag: "discipline",
   },
   {
@@ -104,7 +104,7 @@ export function About() {
                   layout
                   className={`group h-full cursor-pointer overflow-hidden rounded-2xl border p-5 transition-colors duration-300 sm:p-6 ${
                     isOpen
-                      ? "border-mint/40 bg-mint/[0.045]"
+                      ? "border-gold/40 bg-gold/[0.045]"
                       : "border-edge bg-panel/60 hover:border-edge-2"
                   }`}
                   onClick={() => setOpen(isOpen ? null : item.id)}
@@ -116,8 +116,8 @@ export function About() {
                     <span
                       className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg border transition ${
                         isOpen
-                          ? "border-mint/40 bg-mint/10 text-mint"
-                          : "border-edge-2 bg-ink text-dim group-hover:text-mint"
+                          ? "border-gold/40 bg-gold/10 text-gold"
+                          : "border-edge-2 bg-ink text-dim group-hover:text-gold"
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden />
@@ -167,6 +167,8 @@ export function About() {
                 ["period", education.period],
                 ["handle", `github.com/${profile.githubHandle}`],
                 ["codeforces", profile.codeforcesHandle],
+                ["next", profile.incomingLabel],
+                ["platforms", "CodeChef 5★ · LeetCode Knight"],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-baseline gap-3 border-b border-edge/60 pb-2">
                   <dt className="w-24 shrink-0 text-mute">{k}</dt>

@@ -42,8 +42,8 @@ export function CommandPalette() {
       { id: "about", label: "/about", hint: "Who is behind this", icon: User, keywords: ["about", "bio", "who"], run: () => goTo("about") },
       { id: "projects", label: "/projects", hint: "Selected repositories", icon: FolderGit2, keywords: ["projects", "work", "repos"], run: () => goTo("projects") },
       { id: "github", label: "/github", hint: "github.com/B-Varshith", icon: GithubIcon, keywords: ["github", "git"], run: () => goTo("github") },
-      { id: "codeforces", label: "/codeforces", hint: "Competitive programming record", icon: Trophy, keywords: ["codeforces", "cp", "rating", "contest"], run: () => goTo("competitive") },
-      { id: "experience", label: "/experience", hint: "Work + education timeline", icon: Cpu, keywords: ["experience", "work", "dentsu", "job"], run: () => goTo("experience") },
+      { id: "codeforces", label: "/codeforces", hint: "Competitive programming record", icon: Trophy, keywords: ["codeforces", "codechef", "leetcode", "knight", "5-star", "cp", "rating", "contest"], run: () => goTo("competitive") },
+      { id: "experience", label: "/experience", hint: "Work + education timeline", icon: Cpu, keywords: ["experience", "work", "media.net", "medianet", "sde", "dentsu", "job", "intern"], run: () => goTo("experience") },
       { id: "skills", label: "/skills", hint: "Languages, frameworks, algorithms", icon: Wrench, keywords: ["skills", "stack", "tech"], run: () => goTo("skills") },
       { id: "contact", label: "/contact", hint: "Get in touch", icon: Sparkles, keywords: ["contact", "email", "hire"], run: () => goTo("contact") },
       { id: "secret", label: "/secret", hint: "You weren't supposed to find this yet", icon: Sparkles, keywords: ["secret", "hidden", "easter"], run: () => setSecret(true) },
@@ -138,7 +138,7 @@ export function CommandPalette() {
             onKeyDown={onKeyDown}
           >
             <div className="flex items-center gap-3 border-b border-edge px-4 py-3.5">
-              <Command className="h-4 w-4 text-mint" aria-hidden />
+              <Command className="h-4 w-4 text-gold" aria-hidden />
               <input
                 ref={inputRef}
                 value={query}
@@ -160,9 +160,9 @@ export function CommandPalette() {
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mb-2 rounded-xl border border-mint/25 bg-mint/[0.06] p-4 font-mono text-[12px] leading-relaxed text-dim"
+                  className="mb-2 rounded-xl border border-gold/25 bg-gold/[0.06] p-4 font-mono text-[12px] leading-relaxed text-dim"
                 >
-                  <p className="mb-2 text-mint">▸ hidden room unlocked</p>
+                  <p className="mb-2 text-gold">▸ hidden room unlocked</p>
                   <p>
                     You opened the console before the site told you to. Respect.
                   </p>
@@ -197,11 +197,11 @@ export function CommandPalette() {
                           if (cmd.id !== "help") close();
                         }}
                         className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition ${
-                          active ? "bg-mint/10 text-fg" : "text-dim hover:bg-white/[0.03]"
+                          active ? "bg-gold/10 text-fg" : "text-dim hover:bg-white/[0.03]"
                         }`}
                       >
                         <Icon
-                          className={`h-4 w-4 ${active ? "text-mint" : "text-mute"}`}
+                          className={`h-4 w-4 ${active ? "text-gold" : "text-mute"}`}
                         />
                         <span className="font-mono text-[13px]">{cmd.label}</span>
                         <span className="ml-auto text-[11px] text-mute">{cmd.hint}</span>

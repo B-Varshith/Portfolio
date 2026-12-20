@@ -19,6 +19,7 @@ const personSchema = {
     "@type": "CollegeOrUniversity",
     name: education.school,
   },
+  worksFor: { "@type": "Organization", name: profile.incomingCompany },
   sameAs: [profile.github, profile.linkedin, profile.codeforces],
   knowsAbout: [
     "Software Engineering",

@@ -1,6 +1,6 @@
 "use client";
 
-import { CustomCursor } from "@/components/cursor/CustomCursor";
+import { CursorLight } from "@/components/ui/CursorLight";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { EasterEggs } from "@/components/easter/EasterEggs";
 import { Navbar } from "@/components/nav/Navbar";
@@ -22,7 +22,7 @@ import { Contact } from "@/components/portfolio/Contact";
 export function SiteShell() {
   return (
     <>
-      <CustomCursor />
+      <CursorLight />
       <Navbar />
       <main>
         <Hero />

@@ -30,7 +30,7 @@ export function Experience() {
               <span className="text-gradient">so far.</span>
             </>
           }
-          description="One production AI platform, one undergraduate programme — and a large amount of code written in between."
+          description="Incoming SDE Intern at Media.net, one production AI platform at Dentsu, one undergraduate programme — and a large amount of code written in between."
         />
 
         <div ref={ref} className="relative pl-6 sm:pl-10">
@@ -38,7 +38,7 @@ export function Experience() {
           <div className="absolute top-2 bottom-2 left-0 w-px bg-edge sm:left-2">
             <motion.div
               style={{ scaleY: lineScale }}
-              className="h-full w-full origin-top bg-gradient-to-b from-mint via-mint/60 to-violet"
+              className="h-full w-full origin-top bg-gradient-to-b from-gold via-gold/60 to-steel"
             />
           </div>
 
@@ -55,7 +55,7 @@ export function Experience() {
                       className={cn(
                         "group relative w-full rounded-2xl border p-5 text-left transition-all duration-300 sm:p-7",
                         isOpen
-                          ? "border-mint/35 bg-mint/[0.04] shadow-[0_30px_80px_-50px_rgba(78,240,193,0.6)]"
+                          ? "border-gold/35 bg-gold/[0.04] shadow-[0_30px_80px_-50px_rgba(217,164,65,0.6)]"
                           : "border-edge bg-panel/50 hover:border-edge-2 hover:bg-panel/80",
                       )}
                     >
@@ -64,7 +64,7 @@ export function Experience() {
                         className={cn(
                           "absolute -left-[1.72rem] top-8 grid h-4 w-4 place-items-center rounded-full border transition sm:-left-[2.72rem]",
                           isOpen
-                            ? "border-mint bg-mint shadow-[0_0_18px_rgba(78,240,193,0.75)]"
+                            ? "border-gold bg-gold shadow-[0_0_18px_rgba(217,164,65,0.75)]"
                             : "border-edge-2 bg-void",
                         )}
                       >
@@ -83,9 +83,14 @@ export function Experience() {
                               <Icon className="h-3 w-3" aria-hidden />
                               {exp.kind === "education" ? "education" : "work"}
                             </span>
-                            <span className="font-mono text-[11px] tracking-[0.16em] text-mint uppercase">
+                            <span className="font-mono text-[11px] tracking-[0.16em] text-gold uppercase">
                               {exp.period}
                             </span>
+                            {exp.incoming && (
+                              <span className="rounded-full border border-gold/50 bg-gold/[0.12] px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] text-gold-bright uppercase shadow-[0_0_20px_-6px_rgba(217,164,65,0.7)]">
+                                Incoming
+                              </span>
+                            )}
                           </div>
 
                           <h3 className="text-xl font-medium tracking-tight text-fg sm:text-2xl">
@@ -93,17 +98,19 @@ export function Experience() {
                           </h3>
                           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-dim">
                             <span className="text-fg/90">{exp.company}</span>
-                            <span className="flex items-center gap-1 text-mute">
-                              <MapPin className="h-3.5 w-3.5" aria-hidden />
-                              {exp.location}
-                            </span>
+                            {exp.location && (
+                              <span className="flex items-center gap-1 text-mute">
+                                <MapPin className="h-3.5 w-3.5" aria-hidden />
+                                {exp.location}
+                              </span>
+                            )}
                           </p>
                         </div>
 
                         <span
                           className={cn(
                             "grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-edge-2 bg-ink text-mute transition group-hover:text-fg",
-                            isOpen && "rotate-180 text-mint",
+                            isOpen && "rotate-180 text-gold",
                           )}
                         >
                           <ChevronDown className="h-4 w-4" aria-hidden />
@@ -129,7 +136,7 @@ export function Experience() {
                                   key={b}
                                   className="flex gap-3 text-sm leading-relaxed text-dim"
                                 >
-                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-mint" aria-hidden />
+                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" aria-hidden />
                                   {b}
                                 </li>
                               ))}
@@ -139,7 +146,7 @@ export function Experience() {
                               {exp.tech.map((t) => (
                                 <span
                                   key={t}
-                                  className="rounded-md border border-edge-2 bg-ink px-2.5 py-1 font-mono text-[11px] text-dim transition hover:border-mint/40 hover:text-mint"
+                                  className="rounded-md border border-edge-2 bg-ink px-2.5 py-1 font-mono text-[11px] text-dim transition hover:border-gold/40 hover:text-gold"
                                 >
                                   {t}
                                 </span>

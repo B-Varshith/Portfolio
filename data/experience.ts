@@ -12,12 +12,30 @@ export interface ExperienceItem {
   period: string;
   location: string;
   kind: "work" | "education";
+  /** Upcoming role rendered with the gold "Incoming" treatment. */
+  incoming?: boolean;
   summary: string;
   bullets: string[];
   tech: string[];
 }
 
 export const experiences: ExperienceItem[] = [
+  {
+    id: "media-net",
+    company: "Media.net",
+    role: "SDE Intern",
+    period: "Incoming",
+    location: "",
+    kind: "work",
+    incoming: true,
+    summary:
+      "Incoming Software Development Engineer Intern at Media.net — the next chapter after production AI platform work at Dentsu and a B.Tech at IIIT Dharwad.",
+    bullets: [
+      "Selected as an incoming SDE Intern at Media.net.",
+      "Arriving with production experience in agentic AI systems, RAG pipelines and full-stack TypeScript/Python services from Dentsu.",
+    ],
+    tech: [],
+  },
   {
     id: "dentsu",
     company: "Dentsu",

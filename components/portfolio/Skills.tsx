@@ -8,14 +8,14 @@ import { levelLabels, skillGroups, type SkillLevel } from "@/data/skills";
 import { cn } from "@/lib/cn";
 
 const LEVEL_STYLE: Record<SkillLevel, string> = {
-  core: "border-mint/45 bg-mint/10 text-mint",
+  core: "border-gold/45 bg-gold/10 text-gold",
   strong: "border-edge-2 bg-ink text-dim",
   exploring: "border-edge bg-ink/60 text-mute",
 };
 
 const LEVEL_DOT: Record<SkillLevel, string> = {
-  core: "bg-mint",
-  strong: "bg-sky/70",
+  core: "bg-gold",
+  strong: "bg-silver/70",
   exploring: "bg-mute",
 };
 
@@ -54,14 +54,14 @@ export function Skills() {
                     className={cn(
                       "relative shrink-0 rounded-xl border px-4 py-3 text-left transition-colors duration-300 lg:w-full",
                       isActive
-                        ? "border-mint/40 bg-mint/[0.07]"
+                        ? "border-gold/40 bg-gold/[0.07]"
                         : "border-edge bg-panel/50 hover:border-edge-2 hover:bg-panel/80",
                     )}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="skills-active"
-                        className="absolute top-3 bottom-3 -left-px w-0.5 rounded-full bg-mint"
+                        className="absolute top-3 bottom-3 -left-px w-0.5 rounded-full bg-gold"
                         transition={{ type: "spring", stiffness: 400, damping: 34 }}
                       />
                     )}

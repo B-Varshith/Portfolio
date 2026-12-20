@@ -16,16 +16,19 @@ interface ButtonProps {
 }
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3 text-sm font-medium tracking-tight transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:opacity-50 disabled:pointer-events-none";
+  "group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-tight transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-50 disabled:pointer-events-none";
+
+const shine =
+  "pointer-events-none absolute inset-0 -translate-x-[120%] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover/btn:translate-x-[120%]";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-mint text-void shadow-[0_0_0_0_rgba(78,240,193,0)] hover:shadow-[0_10px_40px_-12px_rgba(78,240,193,0.65)] hover:-translate-y-0.5",
+    "bg-gradient-to-b from-gold-bright via-gold to-gold-deep text-void shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_14px_36px_-16px_rgba(217,164,65,0.7)] hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_20px_44px_-16px_rgba(217,164,65,0.85)] active:translate-y-0",
   outline:
-    "border border-edge-2 bg-white/[0.02] text-fg hover:border-mint/45 hover:bg-mint/[0.06] hover:-translate-y-0.5",
+    "border border-edge-2 bg-white/[0.03] text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur hover:-translate-y-0.5 hover:border-gold/50 hover:bg-gold/[0.07] active:translate-y-0",
   ghost: "text-dim hover:text-fg",
   quiet:
-    "rounded-lg border border-edge bg-panel px-4 py-2 text-xs font-mono text-dim hover:border-mint/40 hover:text-fg",
+    "rounded-lg border border-edge bg-panel px-4 py-2 text-xs font-mono text-dim hover:border-gold/40 hover:text-fg",
 };
 
 export function Button({
@@ -41,6 +44,13 @@ export function Button({
 }: ButtonProps) {
   const cls = cn(base, variants[variant], className);
 
+  const inner = (
+    <>
+      {variant === "primary" && <span className={shine} aria-hidden />}
+      <span className="relative inline-flex items-center gap-2.5">{children}</span>
+    </>
+  );
+
   if (href) {
     return (
       <a
@@ -51,14 +61,14 @@ export function Button({
           ? { target: "_blank", rel: "noopener noreferrer" }
           : {})}
       >
-        {children}
+        {inner}
       </a>
     );
   }
 
   return (
     <button type={type} onClick={onClick} className={cls} disabled={disabled} aria-label={ariaLabel}>
-      {children}
+      {inner}
     </button>
   );
 }

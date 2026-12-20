@@ -26,6 +26,35 @@ export function CodeforcesIcon(props: IconProps) {
   );
 }
 
+export function LeetCodeIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.1}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="m7 5-4 7 4 7" />
+      <path d="m17 5 4 7-4 7" />
+      <path d="M13.2 3.8 10.8 20.2" />
+    </svg>
+  );
+}
+
+export function CodeChefIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M12 2.8a3.9 3.9 0 0 1 3.8 3.1c2.4.5 4.2 2.6 4.2 5.1v1.2H4V11c0-2.5 1.8-4.6 4.2-5.1A3.9 3.9 0 0 1 12 2.8Z" />
+      <rect x="4" y="13.6" width="16" height="3" rx="1" />
+      <rect x="6.5" y="18.2" width="11" height="2.4" rx="1.2" opacity="0.75" />
+    </svg>
+  );
+}
+
 export function MailIcon(props: IconProps) {
   return (
     <svg

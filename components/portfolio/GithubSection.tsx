@@ -37,7 +37,7 @@ export function GithubSection() {
           {/* profile card */}
           <Reveal>
             <div className="relative overflow-hidden rounded-2xl border border-edge bg-panel/60 p-6">
-              <div className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-mint/10 blur-3xl" />
+              <div className="pointer-events-none absolute -top-20 -right-16 h-52 w-52 rounded-full bg-gold/10 blur-3xl" />
               <div className="relative flex items-start gap-4">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-edge-2">
                   <Image
@@ -89,7 +89,7 @@ export function GithubSection() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-void transition hover:-translate-y-0.5 hover:bg-mint"
+                className="relative mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-void transition hover:-translate-y-0.5 hover:bg-gold"
               >
                 View GitHub
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -112,7 +112,7 @@ export function GithubSection() {
                 <span
                   className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase ${
                     status === "ready"
-                      ? "border-mint/40 text-mint"
+                      ? "border-gold/40 text-gold"
                       : status === "loading"
                         ? "border-edge-2 text-mute"
                         : "border-amber/40 text-amber"
@@ -121,7 +121,7 @@ export function GithubSection() {
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       status === "ready"
-                        ? "animate-pulse-soft bg-mint"
+                        ? "animate-pulse-soft bg-gold"
                         : status === "loading"
                           ? "bg-mute"
                           : "bg-amber"
@@ -163,7 +163,7 @@ export function GithubSection() {
                           background:
                             b.count === 0
                               ? "#1a1e24"
-                              : `rgba(78,240,193,${0.35 + (b.count / maxCount) * 0.6})`,
+                              : `rgba(217,164,65,${0.35 + (b.count / maxCount) * 0.6})`,
                         }}
                       />
                     ))}
@@ -175,7 +175,7 @@ export function GithubSection() {
                         key={e.id}
                         className="flex items-center gap-3 rounded-lg border border-edge bg-ink px-3 py-2 font-mono text-[11px]"
                       >
-                        <span className="rounded bg-mint/10 px-1.5 py-0.5 text-[10px] text-mint">
+                        <span className="rounded bg-gold/10 px-1.5 py-0.5 text-[10px] text-gold">
                           {e.type.replace("Event", "")}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-dim">{e.repo}</span>
@@ -215,7 +215,7 @@ export function GithubSection() {
                   </span>
                   <div className="h-2 flex-1 overflow-hidden rounded-full bg-edge">
                     <motion.span
-                      className="block h-full rounded-full bg-gradient-to-r from-mint to-violet"
+                      className="block h-full rounded-full bg-gradient-to-r from-gold to-steel"
                       initial={{ width: 0 }}
                       animate={barsInView ? { width: `${(l.repos / MAX_LANG) * 100}%` } : {}}
                       transition={{ duration: 0.9, delay: 0.1 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
